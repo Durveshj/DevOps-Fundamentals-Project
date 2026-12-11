@@ -1,0 +1,118 @@
+
+========================================
+       LINUX SYSTEM LOG ANALYSIS
+========================================
+
+Project: DevOps Fundamentals Project
+Student: Durvesh Jadhav
+Batch: A531 DOA11
+Operating System: Ubuntu Linux
+
+----------------------------------------
+1. LOGIN ATTEMPTS
+----------------------------------------
+
+Command used:
+sudo grep -E "Accepted|session opened" /var/log/auth.log | tail -20
+
+Purpose:
+To identify successful login attempts and
+user sessions on the server.
+output:- 2026-12-11T09:33:12.222159+00:00 ip-10-0-16-33 sshd-session[14398]: Accepted publickey for ubuntu from 13.239.158.5 port 8074 ssh2: ED25519 SHA256:/AWI2hBzi0d2VO43gelekOXZY/CY+vJ0pPPeMK/IEYI
+2026-12-11T09:33:12.223426+00:00 ip-10-0-16-33 sshd-session[14398]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+2026-12-11T09:33:12.250569+00:00 ip-10-0-16-33 (systemd): pam_unix(systemd-user:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+2026-12-11T10:09:46.228212+00:00 ip-10-0-16-33 sshd-session[15048]: Accepted publickey for ubuntu from 13.239.158.4 port 55268 ssh2: ED25519 SHA256:CCDde2EsMbGLGrNNHQCCL8LQ0YPeJH3ttyHKs95aKZM
+2026-12-11T10:09:46.229026+00:00 ip-10-0-16-33 sshd-session[15048]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+2026-12-11T10:17:03.624482+00:00 ip-10-0-16-33 CRON[1088]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-11T10:19:12.344174+00:00 ip-10-0-16-33 sshd-session[1107]: Accepted publickey for ubuntu from 13.239.158.4 port 50605 ssh2: ED25519 SHA256:dWVblRDt23xxT46YAjx/piT+5xkcyjNdqJjXGegCI/s
+2026-12-11T10:19:12.345325+00:00 ip-10-0-16-33 sshd-session[1107]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+2026-12-11T10:19:12.381112+00:00 ip-10-0-16-33 (systemd): pam_unix(systemd-user:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+2026-12-11T11:17:01.644777+00:00 ip-10-0-16-33 CRON[1799]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-11T12:17:01.661057+00:00 ip-10-0-16-33 CRON[1859]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-11T13:17:01.676498+00:00 ip-10-0-16-33 CRON[1953]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-11T13:41:05.695417+00:00 ip-10-0-16-33 sshd-session[2012]: Accepted publickey for ubuntu from 13.239.158.5 port 16764 ssh2: ED25519 SHA256:colCE7i6zYhc1Bmres5laqPujBpVYN1SIhaohMFKNSA
+2026-12-11T13:41:05.696713+00:00 ip-10-0-16-33 sshd-session[2012]: pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+2026-12-11T13:41:05.724054+00:00 ip-10-0-16-33 (systemd): pam_unix(systemd-user:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+2026-12-11T13:59:46.049793+00:00 ip-10-0-16-33 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-11T13:59:46.066746+00:00 ip-10-0-16-33 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-11T14:05:43.389278+00:00 ip-10-0-16-33 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-11T14:08:11.035642+00:00 ip-10-0-16-33 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by ubuntu(uid=1000)
+2026-12-11T14:08:11.035888+00:00 ip-10-0-16-33 sudo: ubuntu : TTY=/dev/pts/0 ; PWD=/home/ubuntu/DevOps-Fundamentals-Project ; USER=root ; COMMAND=/usr/bin/grep -E Accepted|session opened /var/log/auth.log
+ 
+
+----------------------------------------
+2. FAILED SSH LOGIN ACTIVITY
+----------------------------------------
+
+Command used:
+sudo grep -Ei "Failed password|Invalid user" /var/log/auth.log | tail -20
+output;
+2026-12-10T20:55:28.310865+00:00 ip-10-0-16-33 sshd-session[12841]: Connection closed by invalid user admin 45.147.76.155 port 57336 [preauth]
+2026-12-10T20:55:32.734827+00:00 ip-10-0-16-33 sshd-session[12843]: Invalid user admin from 45.147.76.155 port 60044
+2026-12-10T20:55:33.238865+00:00 ip-10-0-16-33 sshd-session[12843]: Connection closed by invalid user admin 45.147.76.155 port 60044 [preauth]
+2026-12-10T20:55:34.928909+00:00 ip-10-0-16-33 sshd-session[12845]: Invalid user admin from 45.147.76.155 port 34048
+2026-12-10T20:55:35.331944+00:00 ip-10-0-16-33 sshd-session[12845]: Connection closed by invalid user admin 45.147.76.155 port 34048 [preauth]
+2026-12-10T20:55:38.820577+00:00 ip-10-0-16-33 sshd-session[12847]: Invalid user admin from 45.147.76.155 port 35016
+2026-12-10T20:55:39.327907+00:00 ip-10-0-16-33 sshd-session[12847]: Connection closed by invalid user admin 45.147.76.155 port 35016 [preauth]
+2026-12-10T20:55:41.325086+00:00 ip-10-0-16-33 sshd-session[12849]: Invalid user admin from 45.147.76.155 port 36914
+2026-12-10T20:55:41.817465+00:00 ip-10-0-16-33 sshd-session[12849]: Connection closed by invalid user admin 45.147.76.155 port 36914 [preauth]
+2026-12-10T20:55:46.352716+00:00 ip-10-0-16-33 sshd-session[12851]: Invalid user admin from 45.147.76.155 port 38068
+2026-12-10T20:55:46.855066+00:00 ip-10-0-16-33 sshd-session[12851]: Connection closed by invalid user admin 45.147.76.155 port 38068 [preauth]
+2026-12-10T20:55:48.836094+00:00 ip-10-0-16-33 sshd-session[12853]: Invalid user admin from 45.147.76.155 port 40352
+2026-12-10T20:55:49.304681+00:00 ip-10-0-16-33 sshd-session[12853]: Connection closed by invalid user admin 45.147.76.155 port 40352 [preauth]
+2026-12-10T20:55:55.031437+00:00 ip-10-0-16-33 sshd-session[12855]: Invalid user admin from 45.147.76.155 port 41550
+2026-12-10T20:55:55.505358+00:00 ip-10-0-16-33 sshd-session[12855]: Connection closed by invalid user admin 45.147.76.155 port 41550 [preauth]
+2026-12-10T20:56:02.481078+00:00 ip-10-0-16-33 sshd-session[12858]: Invalid user pi from 45.147.76.155 port 44448
+2026-12-10T20:56:04.143906+00:00 ip-10-0-16-33 sshd-session[12858]: Connection closed by invalid user pi 45.147.76.155 port 44448 [preauth]
+2026-12-10T20:56:05.072696+00:00 ip-10-0-16-33 sshd-session[12861]: Invalid user ftp from 45.147.76.155 port 47602
+2026-12-10T20:56:05.442961+00:00 ip-10-0-16-33 sshd-session[12861]: Connection closed by invalid user ftp 45.147.76.155 port 47602 [preauth]
+2026-12-11T14:10:23.035636+00:00 ip-10-0-16-33 sudo: ubuntu : TTY=/dev/pts/0 ; PWD=/home/ubuntu/DevOps-Fundamentals-Project ; USER=root ; COMMAND=/usr/bin/grep -Ei Failed password|Invalid user /var/log/auth.log
+Purpose:
+To identify unsuccessful SSH login attempts
+and invalid usernames.
+
+----------------------------------------
+3. SYSTEM ERRORS AND WARNINGS
+----------------------------------------
+
+Command used:
+sudo journalctl -p warning..emerg -b --no-pager | tail -30
+output:-
+Dec 11 10:16:44 ip-10-0-16-33 kernel: acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+Dec 11 10:16:45 ip-10-0-16-33 kernel: i8042: Warning: Keylock active
+Dec 11 10:16:45 ip-10-0-16-33 kernel: piix4_smbus 0000:00:01.3: SMBus base address uninitialized - upgrade BIOS or use force_addr=0xaddr
+Dec 11 10:16:46 ip-10-0-16-33 (udev-worker)[372]: enp39s0: Could not set WakeOnLan to off, ignoring: Operation not supported
+Dec 11 10:16:47 ip-10-0-16-33 kernel: faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+Dec 11 10:16:47 ip-10-0-16-33 kernel: kauditd_printk_skb: 117 callbacks suppressed
+Dec 11 10:16:47 ip-10-0-16-33 (acpid)[632]: acpid.service: Referenced but unset environment variable evaluates to an empty string: OPTIONS
+Dec 11 10:16:47 ip-10-0-16-33 (cron)[637]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 11 10:16:48 ip-10-0-16-33 (irqbalance)[647]: irqbalance.service: Referenced but unset environment variable evaluates to an empty string: IRQBALANCE_ARGS
+Dec 11 10:16:48 ip-10-0-16-33 kernel: nvme nvme0: using unchecked data buffer
+Dec 11 10:16:53 ip-10-0-16-33 chronyd[762]: System clock wrong by 1.750000 seconds
+Dec 11 10:16:55 ip-10-0-16-33 chronyd[762]: System clock was stepped by 1.750000 seconds
+Dec 11 10:16:59 ip-10-0-16-33 irqbalance[647]: Cannot change IRQ 63 affinity: Permission denied
+Dec 11 10:16:59 ip-10-0-16-33 irqbalance[647]: IRQ 63 affinity is now unmanaged
+Dec 11 10:16:59 ip-10-0-16-33 irqbalance[647]: Cannot change IRQ 64 affinity: Permission denied
+Dec 11 10:16:59 ip-10-0-16-33 irqbalance[647]: IRQ 64 affinity is now unmanaged
+Dec 11 10:19:12 ip-10-0-16-33 kernel: kauditd_printk_skb: 52 callbacks suppressed
+Dec 11 11:18:31 ip-10-0-16-33 kernel: ena 0000:27:00.0: Type was not set for devlink port.
+Purpose:
+To identify system warnings, errors and
+critical events from the current boot.
+
+----------------------------------------
+4. ANALYSIS SUMMARY
+----------------------------------------
+
+The Linux authentication logs help monitor
+successful and unsuccessful login attempts.
+
+System journal logs help identify warnings
+and errors that may affect server stability.
+
+Log monitoring is important for security,
+troubleshooting and system administration.
+
+========================================
+             END OF REPORT
+========================================
