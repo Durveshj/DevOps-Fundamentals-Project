@@ -151,8 +151,6 @@ After completing this project, the following skills and knowledge were gained:
 - Learning Bash scripting and server automation.
 - Developing practical troubleshooting skills.
 
-## Conclusion
+## Git Branching Practice
 
-This project provides practical experience in cloud-based Linux server deployment, website hosting, GitHub version control, and DevOps fundamentals.
-
-It demonstrates how AWS infrastructure and Linux administration can be used to deploy and manage applications in a cloud environment.
+Created a separate project branch to practice Git branching and merging.
